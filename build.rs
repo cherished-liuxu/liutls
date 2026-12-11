@@ -8,7 +8,7 @@ const SHA256_TABLE: &[(&str, &str)] = &[
     ("aarch64-apple-darwin", "bf9aaf434ebfb81ce7873d19dca9cf31906393e498fc6b5ff008dc7fa81747d5"),
     ("x86_64-unknown-linux-gnu", "0368c645adb6654869ddeb0880b28433feb742a74388e7781d3970e6b39575a5"),
     ("aarch64-unknown-linux-gnu", "756314982b59edcc629f5ee55038ba850b8a6a9d53c7c21c7a1fadcdabab0d9e"),
-    ("x86_64-pc-windows-msvc", "0f5a355a65d72d433004e0e39e39e79ee04b821e7c71987ff8a30b0118a92fba"),
+    ("x86_64-pc-windows-msvc", "3178fa486ec9f0ffb6e6cec37e12ff3d6507997cf3ae5621bfd62eb3cd7d4907"),
 ];
 // SHA256_TABLE_END
 

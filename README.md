@@ -326,6 +326,17 @@ asyncio.run(ws_demo())
 - 推荐始终通过 `with liutls.Session() as s:` / `async with liutls.AsyncSession() as s:` 及 `with s.get(..., stream=True) as r:` 显式释放连接资源。
 - 原生兼容 Linux / macOS `os.fork()`（`multiprocessing`、`Gunicorn`、`Celery`）；建议每个子进程在 `fork()` 后创建独立的 `Session` / `AsyncSession` 实例。
 
+### 6. Linux 部署：TCP/IP 指纹与 Safari 一致
+
+TLS、HTTP/2、HTTP/3 由 `liutls` 自己生成，各平台一致；QUIC 的 UDP 包也和 Safari 一样置 DF、IP ID 为 0。
+TCP 层（SYN 选项顺序、IP ID、握手后的 ACK 窗口）由内核生成：macOS 上天然一致，Linux 上请使用
+[`tools/linux-tcp-safari`](tools/linux-tcp-safari/) 中预编译的 eBPF 程序，安装后以 `LIUTLS_TCP_MARK=1` 运行即可：
+
+```bash
+cd tools/linux-tcp-safari && sudo sh install.sh
+LIUTLS_TCP_MARK=1 python app.py
+```
+
 ---
 
 ## 四、Rust 直接调用
